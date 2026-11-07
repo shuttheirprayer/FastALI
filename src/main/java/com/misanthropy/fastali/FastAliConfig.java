@@ -54,6 +54,14 @@ public final class FastAliConfig {
 					"Dropped whenever the level changes or unloads. Safe.")
 			.define("optimizeAliEntityCache", true);
 
+	private static final ForgeConfigSpec.BooleanValue OPTIMIZE_ALI_GLM_JSON_CFG = BUILDER
+			.comment(
+					"Turn each global loot modifier into JSON once per loot pass instead of once for every page",
+					"it shows up on. ALI re-encodes the same modifier through its codec and Gson for every loot",
+					"table it touches, which was about half of building the pages. The JSON only depends on the",
+					"modifier itself, so every page gets the same text as before. Safe.")
+			.define("optimizeAliGlmJson", true);
+
 	private static final ForgeConfigSpec.BooleanValue LOG_TIMINGS = BUILDER
 			.comment("Log how long each FastALI-accelerated phase took and what it avoided.")
 			.define("logTimings", true);
@@ -66,6 +74,7 @@ public final class FastAliConfig {
 	public static volatile boolean OPTIMIZE_ALI_ENCHANT_SCAN = true;
 	public static volatile boolean OPTIMIZE_ALI_ENCHANT_CACHE = true;
 	public static volatile boolean OPTIMIZE_ALI_ENTITY_CACHE = true;
+	public static volatile boolean OPTIMIZE_ALI_GLM_JSON = true;
 	public static volatile boolean TIMINGS = true;
 
 	@SubscribeEvent
@@ -79,6 +88,7 @@ public final class FastAliConfig {
 		OPTIMIZE_ALI_ENCHANT_SCAN = OPTIMIZE_ALI_ENCHANT_SCAN_CFG.get();
 		OPTIMIZE_ALI_ENCHANT_CACHE = OPTIMIZE_ALI_ENCHANT_CACHE_CFG.get();
 		OPTIMIZE_ALI_ENTITY_CACHE = OPTIMIZE_ALI_ENTITY_CACHE_CFG.get();
+		OPTIMIZE_ALI_GLM_JSON = OPTIMIZE_ALI_GLM_JSON_CFG.get();
 		TIMINGS = LOG_TIMINGS.get();
 	}
 }
