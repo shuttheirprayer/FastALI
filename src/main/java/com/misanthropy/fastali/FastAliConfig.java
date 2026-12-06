@@ -18,13 +18,6 @@ public final class FastAliConfig {
 					"ALI at runtime, no ALI code is bundled. When ALI is absent this does nothing.")
 			.define("optimizeAli", true);
 
-	private static final ForgeConfigSpec.BooleanValue OPTIMIZE_ALI_PARSE_REUSE_CFG = BUILDER
-			.comment(
-					"Parse each loot table once instead of twice when a loot modifier applies to it.",
-					"ALI parses a table once to match loot modifiers against its items, then parses it again",
-					"from scratch only to add the modifier's changes. FastALI applies them to the first parse. Safe.")
-			.define("optimizeAliParseReuse", true);
-
 	private static final ForgeConfigSpec.BooleanValue OPTIMIZE_ALI_EMPTINESS_CHECK_CFG = BUILDER
 			.comment(
 					"Decide whether a loot table's node tree is empty without collecting every item in it.",
@@ -69,7 +62,6 @@ public final class FastAliConfig {
 	public static final ForgeConfigSpec SPEC = BUILDER.build();
 
 	public static volatile boolean OPTIMIZE_ALI = true;
-	public static volatile boolean OPTIMIZE_ALI_PARSE_REUSE = true;
 	public static volatile boolean OPTIMIZE_ALI_EMPTINESS_CHECK = true;
 	public static volatile boolean OPTIMIZE_ALI_ENCHANT_SCAN = true;
 	public static volatile boolean OPTIMIZE_ALI_ENCHANT_CACHE = true;
@@ -83,7 +75,6 @@ public final class FastAliConfig {
 			return;
 		}
 		OPTIMIZE_ALI = OPTIMIZE_ALI_CFG.get();
-		OPTIMIZE_ALI_PARSE_REUSE = OPTIMIZE_ALI_PARSE_REUSE_CFG.get();
 		OPTIMIZE_ALI_EMPTINESS_CHECK = OPTIMIZE_ALI_EMPTINESS_CHECK_CFG.get();
 		OPTIMIZE_ALI_ENCHANT_SCAN = OPTIMIZE_ALI_ENCHANT_SCAN_CFG.get();
 		OPTIMIZE_ALI_ENCHANT_CACHE = OPTIMIZE_ALI_ENCHANT_CACHE_CFG.get();

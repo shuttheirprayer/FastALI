@@ -31,7 +31,6 @@ public class Fastali {
 				"com.yanny.ali.compatibility.common.GenericUtils",
 				"com.yanny.ali.manager.AliCommonRegistry",
 				"com.yanny.ali.network.AbstractServer",
-				"com.yanny.ali.network.AbstractServer$PageTable",
 				"com.yanny.ali.plugin.server.TooltipUtils"
 		};
 		ClassLoader loader = Fastali.class.getClassLoader();

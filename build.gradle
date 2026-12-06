@@ -162,8 +162,8 @@ dependencies {
     // (FastAliMixinPlugin disables the mixins when they are absent). The jars live in libs/ and are
     // resolved through the flatDir repository by module coordinates. Modrinth publishes official-mapped
     // jars, so no fg.deobf is needed here. Bump the versions to match the ALI build you target.
-    compileOnly "com.yanny.ali:AdvancedLootInfo-forge:1.20.1-2.2.0"
-    compileOnly "com.yanny.aci:AdvancedCoreInfo-forge:1.20.1-1.2.0"
+    compileOnly "com.yanny.ali:AdvancedLootInfo-forge:1.20.1-2.6.0"
+    compileOnly "com.yanny.aci:AdvancedCoreInfo-forge:1.20.1-1.6.0"
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html

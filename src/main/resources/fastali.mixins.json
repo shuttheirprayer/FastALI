@@ -9,7 +9,6 @@
     "AbstractServerMixin",
     "AliCommonRegistryMixin",
     "GlobalLootModifierWrapperMixin",
-    "PageTableMixin",
     "TooltipUtilsMixin"
   ],
   "client": [

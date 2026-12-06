@@ -8,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -35,29 +34,6 @@ public final class AliOptimizations {
 
 	public static void invalidate(Level level) {
 		ENTITY_CACHE.remove(level);
-	}
-
-	private static LootTable plainTable;
-	private static IDataNode plainNode;
-
-	public static void rememberPlainNode(LootTable table, IDataNode node) {
-		plainTable = table;
-		plainNode = node;
-	}
-
-	public static IDataNode takePlainNode(LootTable table) {
-		if (table == null || table != plainTable) {
-			return null;
-		}
-		IDataNode node = plainNode;
-		clearPlainNode();
-		parseReuse.incrementAndGet();
-		return node;
-	}
-
-	public static void clearPlainNode() {
-		plainTable = null;
-		plainNode = null;
 	}
 
 	private static final Map<Item, List<Enchantment>> ENCHANT_SCANS = new IdentityHashMap<>();
@@ -91,7 +67,6 @@ public final class AliOptimizations {
 	}
 
 	private static final AtomicInteger cacheHits = new AtomicInteger();
-	private static final AtomicInteger parseReuse = new AtomicInteger();
 	private static final AtomicInteger enchantCacheHits = new AtomicInteger();
 	private static final AtomicInteger emptinessChecks = new AtomicInteger();
 	private static final AtomicInteger enchantScans = new AtomicInteger();
@@ -112,7 +87,6 @@ public final class AliOptimizations {
 
 	public static void beginReadLootTables() {
 		cacheHits.set(0);
-		parseReuse.set(0);
 		enchantCacheHits.set(0);
 		emptinessChecks.set(0);
 		enchantScans.set(0);
@@ -123,9 +97,8 @@ public final class AliOptimizations {
 		long totalMs = (System.nanoTime() - startNanos.get()) / 1_000_000L;
 		Fastali.LOGGER.info(
 				"[FastALI] readLootTables {}ms | {} enchantment scans stopped at 2 matches | {} enchantment scans from cache | " +
-						"{} loot tables parsed once instead of twice | " +
 						"{} node trees emptiness-checked without materializing items | {} entity builds from cache",
-				totalMs, enchantScans.get(), enchantCacheHits.get(), parseReuse.get(), emptinessChecks.get(), cacheHits.get());
+				totalMs, enchantScans.get(), enchantCacheHits.get(), emptinessChecks.get(), cacheHits.get());
 	}
 
 	public static void beginProcessData() {
